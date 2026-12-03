@@ -1,244 +1,206 @@
 # AssetHub – IT Asset Management System
 
-AssetHub is a backend-focused IT Asset Management System built using ASP.NET Core Web API and SQL Server. It helps organizations manage IT assets, employees, asset assignments, categories, and maintenance records.
-
-The project follows Clean Architecture principles and implements JWT-based authentication and role-based authorization.
+AssetHub is a full-stack IT Asset Management System built to help organizations manage their IT assets, employees, asset assignments, and maintenance activities from a centralized dashboard.
 
 ## Features
 
-- **Asset Management:** Create, view, update, and delete IT assets.
-- **Category Management:** Organize assets into categories.
-- **Employee Management:** Manage employee information.
-- **Asset Assignment:** Assign assets to employees and process returns.
-- **Maintenance Management:** Track maintenance records and completion status.
-- **Authentication:** Register and login using JWT authentication.
-- **Password Security:** Passwords are securely hashed using ASP.NET Core Identity's PasswordHasher.
-- **Role-Based Authorization:** Separate permissions for Admin and Employee.
-- **Validation:** Input validation using Data Annotations.
-- **Global Exception Handling:** Centralized handling of unexpected API errors.
-- **Pagination:** Paginated asset listing.
+### 1. Authentication & Authorization
+- User login using JWT authentication.
+- Role-based authorization.
+- Protected API endpoints.
+
+### 2. Dashboard
+- Overview of total assets and employees.
+- Available, assigned, under-maintenance, and retired asset counts.
+- Asset category distribution.
+- Recent assignment history.
+
+### 3. Asset Category Management
+- Create and manage asset categories.
+- Search and view categories.
+- Delete categories.
+
+### 4. Asset Management
+- Create, update, and delete assets.
+- Search and filter assets.
+- Filter by category and asset status.
+- Pagination.
+- Track asset availability and status.
+
+### 5. Employee Management
+- Add and update employees.
+- Search and manage employee records.
+- Track employee departments and active status.
+
+### 6. Asset Assignment Management
+- Assign available assets to employees.
+- Return assigned assets.
+- View assignment history.
+- Prevent unavailable assets from being assigned.
+- Prevent assignments to inactive employees.
+
+### 7. Maintenance Management
+- Start maintenance for available assets.
+- Track maintenance issues and records.
+- Complete maintenance with optional maintenance cost.
+- Automatically update asset status after maintenance.
+- Prevent invalid maintenance operations.
 
 ## Tech Stack
 
-| Area | Technology |
-|---|---|
-| Backend | C#, ASP.NET Core 10 Web API |
-| Architecture | Clean Architecture |
-| ORM | Entity Framework Core 10 |
-| Database | Microsoft SQL Server |
-| Authentication | JWT Bearer Authentication |
-| Password Hashing | ASP.NET Core Identity |
-| API Documentation | OpenAPI |
-| Containerization | Docker |
-| API Testing | Postman |
+**Backend**
+- C#
+- .NET 10
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+- JWT Authentication
+- Repository Pattern
+- Unit of Work
 
-## Architecture
+**Frontend**
+- React
+- TypeScript
+- Vite
+- Material UI (MUI)
+- TanStack Query
+- Axios
+- React Router
 
-The solution is organized into four main projects:
+**Tools**
+- Visual Studio Code
+- Visual Studio
+- SQL Server
+- Docker
+- Postman
+- Git & GitHub
+
+## Project Structure
 
 ```text
 AssetHub/
 │
 ├── src/
-│   ├── Domain/
-│   │   ├── Entities/
-│   │   └── Enums/
-│   │
+│   ├── API/
 │   ├── Application/
-│   │   ├── DTOs/
-│   │   ├── Interfaces/
-│   │   ├── Services/
-│   │   └── Results/
-│   │
-│   ├── Infrastructure/
-│   │   ├── Data/
-│   │   ├── Repositories/
-│   │   └── Services/
-│   │
-│   └── API/
-│       ├── Controllers/
-│       ├── Exceptions/
-│       ├── Models/
-│       └── Program.cs/
+│   ├── Domain/
+│   └── Infrastructure/
+│
+├── client/
+│   ├── src/
+│   │   ├── features/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── context/
+│   │   └── ...
+│   └── package.json
 │
 └── README.md
-```
-
-### Project Responsibilities
-
-- **Domain:** Contains business entities and enums.
-- **Application:** Contains DTOs, interfaces, business services, and operation results.
-- **Infrastructure:** Implements repositories, database access, and external service implementations.
-- **API:** Exposes REST endpoints, handles authentication, authorization, and HTTP requests.
-
-## Database
-
-AssetHub uses Microsoft SQL Server with Entity Framework Core.
-
-Main entities:
-
-- Asset
-- AssetCategory
-- Employee
-- AssetAssignment
-- MaintenanceRecord
-
-Entity relationships and database constraints are configured through Entity Framework Core.
-
-## Authentication and Authorization
-
-AssetHub uses JWT Bearer Authentication.
-
-- Users can register and log in.
-- Passwords are stored as secure hashes.
-- Successful login returns a JWT token.
-- Protected endpoints require a valid Bearer token.
-- Role-based authorization restricts management operations.
-
-### Role Permissions
-
-| Feature | Admin | Employee |
-|---|---|---|
-| View Assets | Yes | Yes |
-| Create Assets | Yes | No |
-| Update Assets | Yes | No |
-| Delete Assets | Yes | No |
-| View Categories | Yes | Yes |
-| Manage Categories | Yes | No |
-| Manage Employees | Yes | No |
-| Manage Assignments | Yes | No |
-| Manage Maintenance | Yes | No |
-
-## API Modules
-
-Base URL during local development:
-
-```text
-https://localhost:<port>/api
-```
-
-| Controller | Endpoint |
-|---|---|
-| Auth | `/api/auth` |
-| Assets | `/api/assets` |
-| Employees | `/api/employees` |
-| Asset Categories | `/api/assetcategories` |
-| Asset Assignments | `/api/assetassignments` |
-| Maintenance | `/api/maintenance` |
-
-Authentication endpoints:
-
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-
-Protected endpoints require:
-
-```text
-Authorization: Bearer <your-jwt-token>
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
+Make sure you have installed:
+
 - .NET 10 SDK
+- Node.js and npm
 - Docker Desktop
 - Git
-- Postman
 
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone YOUR_GITHUB_REPOSITORY_URL
 cd AssetHub
 ```
 
-### 2. Start SQL Server Using Docker
+### 2. Configure the Database
+
+Start your SQL Server Docker container or use an existing SQL Server instance.
+
+Update the connection string in the backend configuration with your SQL Server details.
+
+Do not commit passwords, private connection strings, JWT secrets, or other sensitive configuration.
+
+### 3. Run Database Migrations
+
+From the project root, run the EF Core migration commands according to your solution's configured DbContext and migrations project.
 
 ```bash
-docker run -e "ACCEPT_EULA=Y" \
--e "MSSQL_SA_PASSWORD=<YourStrongPassword>" \
--p 1433:1433 \
---name assethub-sqlserver \
--d mcr.microsoft.com/mssql/server:2022-latest
+dotnet ef database update
 ```
 
-Use a strong SQL Server password that meets SQL Server password requirements.
-
-### 3. Configure the Connection String
-
-Update `src/API/appsettings.Development.json`:
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost,1433;Database=AssetHubDb;User Id=sa;Password=<YourStrongPassword>;TrustServerCertificate=True"
-  }
-}
-```
-
-### 4. Configure JWT Settings
-
-Add your development JWT settings:
-
-```json
-{
-  "Jwt": {
-    "Key": "<YourLongSecretKey>",
-    "Issuer": "AssetHub",
-    "Audience": "AssetHubUsers",
-    "ExpiryInMinutes": 60
-  }
-}
-```
-
-Do not commit real passwords, JWT secrets, or production credentials to GitHub. Use .NET User Secrets or environment variables for sensitive configuration.
-
-### 5. Apply Database Migrations
-
-Run these commands from the solution root:
+### 4. Run the Backend
 
 ```bash
-dotnet ef database update --project src/Infrastructure --startup-project src/API
+cd src/API
+dotnet watch run --launch-profile https
 ```
 
-If the EF CLI is not installed:
+The API is configured to run at:
+
+```text
+https://localhost:5001
+http://localhost:5000
+```
+
+### 5. Run the Frontend
+
+Open another terminal:
 
 ```bash
-dotnet tool install --global dotnet-ef
+cd client
+npm install
+npm run dev
 ```
 
-### 6. Run the API
+Open the local URL displayed by Vite in your browser.
 
-```bash
-dotnet run --project src/API
-```
+## API Modules
 
-The API will start using the configured local development URL.
+| Module | Operations |
+|---|---|
+| Authentication | Login |
+| Dashboard | Get dashboard summary |
+| Categories | Get, Create, Delete |
+| Assets | Get, Create, Update, Delete |
+| Employees | Get, Create, Update, Delete |
+| Assignments | Get, Assign, Return |
+| Maintenance | Get, Start, Complete |
 
-## Testing
+## Validation & Business Rules
 
-API endpoints have been tested using Postman, including:
+- Only authorized administrators can access protected management APIs.
+- An asset must be available before it can be assigned.
+- Inactive employees cannot receive asset assignments.
+- Assets under maintenance cannot be assigned.
+- Maintenance can only be started for eligible assets.
+- Completed maintenance records cannot be completed again.
+- Asset status is updated when assignments and maintenance operations are performed.
 
-- User registration and login
-- JWT authentication
-- Asset CRUD operations
-- Employee management
-- Category management
-- Asset assignments and returns
-- Maintenance operations
-- Input validation
-- Role-based authorization
-- Unauthorized and forbidden access responses
+## Purpose
 
-## Future Improvements
-
-- React-based Admin Dashboard
-- Advanced asset search and filtering
-- Asset reporting and analytics
-- Improved employee-specific asset views
-- Deployment to a cloud platform
+This project was developed as a practical full-stack application to understand and implement backend development concepts, REST APIs, database management, authentication, authorization, and frontend-backend integration using the .NET and React ecosystem.
 
 ## Author
 
-Developed as a portfolio project to demonstrate backend development using ASP.NET Core, C#, SQL Server, Entity Framework Core, Clean Architecture, and JWT Authentication.
+Developed as a personal portfolio project.
+
+## Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Asset Management
+![Assets](screenshots/assets.png)
+
+### Employee Management
+![Employees](screenshots/employees.png)
+
+### Asset Assignments
+![Assignments](screenshots/assignments.png)
+
+### Maintenance Management
+![Maintenance](screenshots/maintenance.png)

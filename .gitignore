@@ -481,3 +481,4 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 src/API/appsettings.json
+src/API/appsettings.Development.json

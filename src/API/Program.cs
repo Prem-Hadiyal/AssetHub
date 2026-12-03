@@ -1,5 +1,3 @@
-
-
 using Domain.Entities;
 using Microsoft.AspNetCore.Identity;
 using API.Exceptions;
@@ -36,6 +34,7 @@ builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IAssetCategoryRepository, AssetCategoryRepository>();
 builder.Services.AddScoped<IAssetAssignmentRepository, AssetAssignmentRepository>();
 builder.Services.AddScoped<IMaintenanceRepository, MaintenanceRepository>();
+builder.Services.AddScoped<IDashboardRepository, DashboardRepository>();
 
 // Unit of Work
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
@@ -48,6 +47,7 @@ builder.Services.AddScoped<AssetAssignmentService>();
 builder.Services.AddScoped<MaintenanceService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<IPasswordHasher<Employee>, PasswordHasher<Employee>>();
+builder.Services.AddScoped<DashboardService>();
 
 // Token Service
 builder.Services.AddScoped<ITokenService, TokenService>();

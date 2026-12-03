@@ -6,15 +6,8 @@ import LoginPage from './features/auth/LoginPage';
 import AssetsPage from './features/assets/AssetsPage';
 import CategoriesPage from './features/categories/CategoriesPage';
 import EmployeesPage from './features/employees/EmployeesPage';
-
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <div>
-      <h2>{title}</h2>
-      <p>This module will be available soon.</p>
-    </div>
-  );
-}
+import AssignmentsPage from './features/assignments/AssignmentsPage';
+import MaintenancePage from './features/maintenance/MaintenancePage';
 
 export default function App() {
   return (
@@ -27,16 +20,8 @@ export default function App() {
           <Route path="/assets" element={<AssetsPage />} />
           <Route path="/categories" element={<CategoriesPage />} />
           <Route path="/employees" element={<EmployeesPage />} />
-
-          <Route
-            path="/assignments"
-            element={<ComingSoon title="Assignments" />}
-          />
-
-          <Route
-            path="/maintenance"
-            element={<ComingSoon title="Maintenance" />}
-          />
+          <Route path="/assignments" element={<AssignmentsPage />} />
+          <Route path="/maintenance" element={<MaintenancePage />} />
         </Route>
       </Route>
 
